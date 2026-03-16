@@ -1,0 +1,135 @@
+2026-03-16 13:42:58,594 INFO Starting DemoApplication using Java 17.0.6 with PID 5256 (C:\tools\pleiades\workspace20230219\SpringBatch\springbatchdemo\target\classes started by Administrator in C:\tools\pleiades\workspace20230219\SpringBatch\springbatchdemo) 
+2026-03-16 13:42:58,601 INFO No active profile set, falling back to 1 default profile: "default" 
+2026-03-16 13:43:07,124 INFO DEPRECATION NOTE: The legacy implementation of the chunk-oriented processing model is deprecated as of Spring Batch 6.0 and will be removed in version 7.0. 
+2026-03-16 13:43:07,407 INFO Started DemoApplication in 9.967 seconds (process running for 12.541) 
+2026-03-16 13:43:07,414 INFO Running default command line with: [param1=DEV, param2=527] 
+2026-03-16 13:43:07,513 INFO Job: [SimpleJob: [name=helloJob]] launched with the following parameters: [{JobParameter{name='param1', value=DEV, type=class java.lang.String, identifying=true},JobParameter{name='param2', value=527, type=class java.lang.String, identifying=true}}] 
+2026-03-16 13:43:07,522 INFO Job スタート　at:2026-03-16T13:43:07.522317400 
+2026-03-16 13:43:07,525 INFO Executing step: [EmpImportStep1] 
+2026-03-16 13:43:08,234 INFO Hello Tasklet1 
+2026-03-16 13:43:08,235 INFO param1=DEV 
+2026-03-16 13:43:08,235 INFO param2=527 
+2026-03-16 13:43:08,245 INFO Step: [EmpImportStep1] executed in 716ms 
+2026-03-16 13:43:08,246 INFO Duplicate step [EmpImportStep1] detected in execution of job=[helloJob]. If either step fails, both will be executed again on restart. 
+2026-03-16 13:43:08,246 INFO Executing step: [EmpImportStep1] 
+2026-03-16 13:43:21,799 INFO Proceess...Employee(empNumber=5000, empName=山田　太郎, jobTitle=manager, mgrNumber=5003, hireDate=Mon Jan 01 00:00:00 JST 2001) 
+2026-03-16 13:43:22,851 INFO Proceess...Employee(empNumber=5001, empName=佐藤　二郎, jobTitle=salesman, mgrNumber=5000, hireDate=Thu May 02 00:00:00 JST 2002) 
+2026-03-16 13:43:23,717 INFO Proceess...Employee(empNumber=5002, empName=田中　三郎, jobTitle=associate, mgrNumber=5001, hireDate=Mon Sep 20 00:00:00 JST 2010) 
+2026-03-16 13:43:24,314 ERROR Encountered an error executing step EmpImportStep1 in job helloJob 
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [INSERT INTO employee (empNumber, empName, jobTitle, mgrNumber, hireDate) VALUES (?, ?, ?, ?, ?)]
+	at org.springframework.jdbc.support.SQLStateSQLExceptionTranslator.doTranslate(SQLStateSQLExceptionTranslator.java:134)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:102)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:111)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1549)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:689)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:711)
+	at org.springframework.jdbc.core.JdbcTemplate.batchUpdate(JdbcTemplate.java:1043)
+	at org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.batchUpdate(NamedParameterJdbcTemplate.java:379)
+	at org.springframework.batch.infrastructure.item.database.JdbcBatchItemWriter.write(JdbcBatchItemWriter.java:184)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.writeItems(SimpleChunkProcessor.java:210)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.doWrite(SimpleChunkProcessor.java:177)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.write(SimpleChunkProcessor.java:304)
+	at org.springframework.batch.core.step.item.SimpleChunkProcessor.process(SimpleChunkProcessor.java:234)
+	at org.springframework.batch.core.step.item.ChunkProcessor.process(ChunkProcessor.java:34)
+	at org.springframework.batch.core.step.item.ChunkOrientedTasklet.execute(ChunkOrientedTasklet.java:84)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:412)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$ChunkTransactionCallback.doInTransaction(TaskletStep.java:336)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:137)
+	at org.springframework.batch.core.step.tasklet.TaskletStep$2.doInChunkContext(TaskletStep.java:277)
+	at org.springframework.batch.core.scope.context.StepContextRepeatCallback.doInIteration(StepContextRepeatCallback.java:82)
+	at org.springframework.batch.infrastructure.repeat.support.RepeatTemplate.getNextResult(RepeatTemplate.java:366)
+	at org.springframework.batch.infrastructure.repeat.support.RepeatTemplate.executeInternal(RepeatTemplate.java:208)
+	at org.springframework.batch.infrastructure.repeat.support.RepeatTemplate.iterate(RepeatTemplate.java:142)
+	at org.springframework.batch.core.step.tasklet.TaskletStep.doExecute(TaskletStep.java:262)
+	at org.springframework.batch.core.step.AbstractStep.execute(AbstractStep.java:247)
+	at org.springframework.batch.core.job.SimpleStepHandler.handleStep(SimpleStepHandler.java:131)
+	at org.springframework.batch.core.job.AbstractJob.handleStep(AbstractJob.java:397)
+	at org.springframework.batch.core.job.SimpleJob.doExecute(SimpleJob.java:129)
+	at org.springframework.batch.core.job.AbstractJob.execute(AbstractJob.java:293)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher$1.run(TaskExecutorJobLauncher.java:220)
+	at org.springframework.core.task.SyncTaskExecutor.execute(SyncTaskExecutor.java:88)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher.launchJobExecution(TaskExecutorJobLauncher.java:211)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobLauncher.run(TaskExecutorJobLauncher.java:109)
+	at org.springframework.batch.core.launch.support.SimpleJobOperator.start(SimpleJobOperator.java:201)
+	at org.springframework.batch.core.launch.support.TaskExecutorJobOperator.start(TaskExecutorJobOperator.java:117)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+	at jdk.proxy2/jdk.proxy2.$Proxy50.start(Unknown Source)
+	at org.springframework.boot.batch.autoconfigure.JobLauncherApplicationRunner.execute(JobLauncherApplicationRunner.java:190)
+	at org.springframework.boot.batch.autoconfigure.JobLauncherApplicationRunner.executeLocalJobs(JobLauncherApplicationRunner.java:174)
+	at org.springframework.boot.batch.autoconfigure.JobLauncherApplicationRunner.launchJobFromProperties(JobLauncherApplicationRunner.java:154)
+	at org.springframework.boot.batch.autoconfigure.JobLauncherApplicationRunner.run(JobLauncherApplicationRunner.java:149)
+	at org.springframework.boot.batch.autoconfigure.JobLauncherApplicationRunner.run(JobLauncherApplicationRunner.java:143)
+	at org.springframework.boot.SpringApplication.lambda$callRunner$0(SpringApplication.java:788)
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82)
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60)
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:800)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:788)
+	at org.springframework.boot.SpringApplication.lambda$callRunners$0(SpringApplication.java:776)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:150)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:173)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:776)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:328)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at com.example.configCsv.DemoApplication.main(DemoApplication.java:10)
+Caused by: java.sql.BatchUpdateException: Table 'skytech.employee' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createBatchUpdateException(SQLError.java:223)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeBatchSerially(ClientPreparedStatement.java:813)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeBatchInternal(ClientPreparedStatement.java:416)
+	at com.mysql.cj.jdbc.StatementImpl.executeBatch(StatementImpl.java:802)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$getPreparedStatementCallback$0(JdbcTemplate.java:1609)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:670)
+	... 68 common frames omitted
+Caused by: java.sql.SQLSyntaxErrorException: Table 'skytech.employee' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1054)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeBatchSerially(ClientPreparedStatement.java:792)
+	... 72 common frames omitted
+2026-03-16 13:43:24,318 INFO Step: [EmpImportStep1] executed in 16s71ms 
+2026-03-16 13:43:24,320 INFO Job 終了　at:2026-03-16T13:43:24.320278200 
+2026-03-16 13:43:24,324 INFO Job: [SimpleJob: [name=helloJob]] completed with the following parameters: [{JobParameter{name='param1', value=DEV, type=class java.lang.String, identifying=true},JobParameter{name='param2', value=527, type=class java.lang.String, identifying=true}}] and the following status: [FAILED] in 16s797ms 
+2026-03-16 14:01:56,788 INFO Starting DemoApplication using Java 17.0.6 with PID 12460 (C:\tools\pleiades\workspace20230219\SpringBatch\springbatchdemo\target\classes started by Administrator in C:\tools\pleiades\workspace20230219\SpringBatch\springbatchdemo) 
+2026-03-16 14:01:56,797 INFO No active profile set, falling back to 1 default profile: "default" 
+2026-03-16 14:01:58,847 INFO DEPRECATION NOTE: The legacy implementation of the chunk-oriented processing model is deprecated as of Spring Batch 6.0 and will be removed in version 7.0. 
+2026-03-16 14:01:59,107 INFO Started DemoApplication in 3.859 seconds (process running for 8.08) 
+2026-03-16 14:01:59,113 INFO Running default command line with: [param1=DEV, param2=527] 
+2026-03-16 14:01:59,218 INFO Job: [SimpleJob: [name=helloJob]] launched with the following parameters: [{JobParameter{name='param1', value=DEV, type=class java.lang.String, identifying=true},JobParameter{name='param2', value=527, type=class java.lang.String, identifying=true}}] 
+2026-03-16 14:01:59,227 INFO Job スタート　at:2026-03-16T14:01:59.227047200 
+2026-03-16 14:01:59,230 INFO Executing step: [EmpImportStep1] 
+2026-03-16 14:02:00,072 INFO Hello Tasklet1 
+2026-03-16 14:02:00,072 INFO param1=DEV 
+2026-03-16 14:02:00,072 INFO param2=527 
+2026-03-16 14:02:00,088 INFO Step: [EmpImportStep1] executed in 853ms 
+2026-03-16 14:02:00,088 INFO Duplicate step [EmpImportStep1] detected in execution of job=[helloJob]. If either step fails, both will be executed again on restart. 
+2026-03-16 14:02:00,089 INFO Executing step: [EmpImportStep1] 
+2026-03-16 14:02:08,265 INFO Proceess...Employee(empNumber=5000, empName=山田　太郎, jobTitle=manager, mgrNumber=5003, hireDate=Mon Jan 01 00:00:00 JST 2001) 
+2026-03-16 14:02:08,277 INFO Proceess...Employee(empNumber=5001, empName=佐藤　二郎, jobTitle=salesman, mgrNumber=5000, hireDate=Thu May 02 00:00:00 JST 2002) 
+2026-03-16 14:02:08,278 INFO Proceess...Employee(empNumber=5002, empName=田中　三郎, jobTitle=associate, mgrNumber=5001, hireDate=Mon Sep 20 00:00:00 JST 2010) 
+2026-03-16 14:02:08,447 INFO Proceess...Employee(empNumber=5003, empName=鈴木　一郎, jobTitle=srmgr, mgrNumber=null, hireDate=Wed Jan 01 00:00:00 JST 2020) 
+2026-03-16 14:02:08,465 INFO Step: [EmpImportStep1] executed in 8s376ms 
+2026-03-16 14:02:08,466 INFO Executing step: [helloStep2] 
+2026-03-16 14:02:14,646 INFO Hello Tasklet2 
+2026-03-16 14:02:14,647 INFO jobValue1={}jobValue1 
+2026-03-16 14:02:14,659 INFO Step: [helloStep2] executed in 6s193ms 
+2026-03-16 14:02:14,660 INFO Job 終了　at:2026-03-16T14:02:14.660929900 
+2026-03-16 14:02:14,664 INFO Job: [SimpleJob: [name=helloJob]] completed with the following parameters: [{JobParameter{name='param1', value=DEV, type=class java.lang.String, identifying=true},JobParameter{name='param2', value=527, type=class java.lang.String, identifying=true}}] and the following status: [COMPLETED] in 15s433ms 
